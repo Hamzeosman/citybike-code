@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace CityBike.Core;
 
 public class TripLogger
@@ -13,14 +15,9 @@ public class TripLogger
 
     public int ParseSeconds(string text)
     {
-        try
-        {
-            return int.Parse(text);
-        }
-        catch (Exception)
-        {
-            return 0;
-        }
+        return int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int seconds)
+            ? seconds
+            : 0;
     }
 
     public void Fail()
