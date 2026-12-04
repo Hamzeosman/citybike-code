@@ -45,7 +45,10 @@ Var: rad 59, e.Contains("@") godkänner till exempel "anna@"
 ## Efter
 
 Vad blev bättre:
+Alla variabler och parametrar har namn som säger vad de innehåller, rabattsatserna och sekunder per minut är konstanter, och kundtypen är en enum i stället för ett heltal. Metoden Make har krympt från drygt 60 till cirka 20 rader genom att hälsning, påbörjade minuter, rabatt, e-postrad och formatering av belopp ligger i egna metoder. Prisberäkningen är borttagen och ReceiptHelper anropar PriceCalculator, så prisregeln P1 till P3 finns bara på ett ställe. Alla tolv characterization tests var gröna efter varje steg, vilket visar att beteendet inte har ändrats.
 
 Vad återstår:
+Make tar fortfarande sex parametrar, vilket gör anropen svåra att läsa och lätta att blanda ihop, till exempel seconds och bikeId som båda är heltal. Det kan lösas med en record och ett byte till ReceiptBuilder.Build (steg 8). Texten byggs också fortfarande med upprepade strängsammanfogningar, där en StringBuilder hade varit tydligare.
 
 En sak jag medvetet lät vara, och varför:
+E-postkontrollen e.Contains("@") är kvar, trots att den godkänner till exempel "anna@" som EmailValidator avvisar. Att byta till EmailValidator skulle ändra vad kunden faktiskt får, och refaktorering ska inte ändra beteende. Det behöver beslutas som ett eget krav i US4 och testas med ett nytt testfall, inte smygas in under en refaktorering.
