@@ -29,4 +29,26 @@ public class TripLoggerTests
         Assert.Equal("Anna cyklade i 1080 sekunder", message);
         Assert.Equal(message, _logger.LastMessage);
     }
+
+    [Theory]
+    [InlineData("61", 61)]
+    [InlineData("0", 0)]
+    [InlineData("1080", 1080)]
+    public void ParseSeconds_ValidNumber_ReturnsNumber(string text, int expected)
+    {
+        int seconds = _logger.ParseSeconds(text);
+
+        Assert.Equal(expected, seconds);
+    }
+
+    [Theory]
+    [InlineData("abc")]
+    [InlineData("")]
+    [InlineData("12,5")]
+    public void ParseSeconds_InvalidText_ReturnsZero(string text)
+    {
+        int seconds = _logger.ParseSeconds(text);
+
+        Assert.Equal(0, seconds);
+    }
 }
