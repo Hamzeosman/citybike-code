@@ -9,7 +9,7 @@ public class TripLogger
     public string Describe(string? customerName, int seconds)
     {
         string name = customerName.Trim();
-        LastMessage = string.Format("{0} cyklade i {1} sekunder", name, seconds);
+        LastMessage = string.Format(CultureInfo.InvariantCulture, "{0} cyklade i {1} sekunder", name, seconds);
         return LastMessage;
     }
 
