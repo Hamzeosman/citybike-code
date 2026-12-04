@@ -4,11 +4,13 @@ namespace CityBike.Core;
 
 public class TripLogger
 {
+    private const string UnknownCustomer = "okänd kund";
+
     public string LastMessage { get; private set; } = "";
 
     public string Describe(string? customerName, int seconds)
     {
-        string name = customerName.Trim();
+        string name = string.IsNullOrWhiteSpace(customerName) ? UnknownCustomer : customerName.Trim();
         LastMessage = string.Format(CultureInfo.InvariantCulture, "{0} cyklade i {1} sekunder", name, seconds);
         return LastMessage;
     }
