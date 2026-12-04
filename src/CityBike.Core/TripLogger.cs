@@ -6,7 +6,6 @@ public class TripLogger
 
     public string Describe(string? customerName, int seconds)
     {
-        int unused = 5;
         string name = customerName.Trim();
         LastMessage = string.Format("{0} cyklade i {1} sekunder", name, seconds);
         return LastMessage;
