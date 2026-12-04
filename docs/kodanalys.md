@@ -62,7 +62,7 @@ Skäl: Ger bara en liten prestandavinst. Det tas lämpligast tillsammans med bes
 De tre viktigaste, som vi kom överens om i paret: CS8602, CA1031 och CA1305, eftersom de kan ge krascher, dolda fel eller olika beteende i olika miljöer.
 
 ## Efter
-Antal varningar:
+Antal varningar: 5 unika varningar (från 18), varav 0 i TripLogger.cs. Kvar finns CA1307 (4) i EmailValidator och ReceiptHelper och CA1847 (1) i ReceiptHelper, som vi valde att planera. I TripLogger åtgärdades CS0219, CA1051, CA2201, CA1031, CA1305 och CS8602 i var sin commit, och CA1062 försvann med åtgärden för CS8602. CA1822 sänktes till suggestion i .editorconfig, eftersom det är en stilfråga och en ändring till static skulle kräva att alla tester och API:ets beroendeinjektion av PriceCalculator skrivs om. Beteendet ändrades för Describe, som nu skriver okänd kund i stället för att krascha när namnet saknas, och för Fail, som kastar InvalidOperationException. Båda ändringarna visas av tester i TripLoggerTests.
 
 ## Kodtäckning
 Före:
