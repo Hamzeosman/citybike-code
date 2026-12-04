@@ -20,14 +20,14 @@ public class ReceiptHelper
             price = 250;
         }
         receipt = receipt + "Tid: " + startedMinutes + " påbörjade minuter\n";
-        receipt = receipt + "Pris före rabatt: " + price.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',') + " kr\n";
+        receipt = receipt + "Pris före rabatt: " + FormatAmount(price) + "\n";
         decimal discount = Discount(price, customerType);
         if (discount > 0)
         {
-            receipt = receipt + "Rabatt: " + discount.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',') + " kr\n";
+            receipt = receipt + "Rabatt: " + FormatAmount(discount) + "\n";
         }
         decimal amountToPay = price - discount;
-        receipt = receipt + "Att betala: " + amountToPay.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',') + " kr\n";
+        receipt = receipt + "Att betala: " + FormatAmount(amountToPay) + "\n";
         if (sendEmail)
         {
             receipt = receipt + EmailLine(email);
@@ -79,4 +79,7 @@ public class ReceiptHelper
         }
         return "Ingen giltig e-postadress, kvittot skickas inte\n";
     }
+
+    private static string FormatAmount(decimal amount) =>
+        amount.ToString("0.00", CultureInfo.InvariantCulture).Replace('.', ',') + " kr";
 }
