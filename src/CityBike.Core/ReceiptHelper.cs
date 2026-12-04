@@ -13,11 +13,7 @@ public class ReceiptHelper
     {
         string receipt = Greeting(customerName);
         receipt = receipt + "Kvitto för cykel " + bikeId + "\n";
-        int startedMinutes = seconds / SecondsPerMinute;
-        if (seconds % SecondsPerMinute != 0)
-        {
-            startedMinutes = startedMinutes + 1;
-        }
+        int startedMinutes = StartedMinutes(seconds);
         decimal price = 10 + startedMinutes * 2.5m;
         if (price > 250)
         {
@@ -65,5 +61,15 @@ public class ReceiptHelper
             return "Hej!\n";
         }
         return "Hej " + customerName + "!\n";
+    }
+
+    private static int StartedMinutes(int seconds)
+    {
+        int startedMinutes = seconds / SecondsPerMinute;
+        if (seconds % SecondsPerMinute != 0)
+        {
+            startedMinutes = startedMinutes + 1;
+        }
+        return startedMinutes;
     }
 }
